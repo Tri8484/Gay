@@ -1,0 +1,115 @@
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Câu Hỏi Riêng Tư</title>
+    <style>
+        /* CSS để tạo kiểu cho trang */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #e3f2fd; /* Màu nền xanh dương nhạt */
+            color: #1a237e; /* Màu chữ xanh đậm */
+            text-align: center;
+        }
+
+        .container {
+            padding: 30px;
+            border: 3px solid #1a237e;
+            border-radius: 15px;
+            background-color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            max-width: 90%;
+        }
+
+        .header {
+            margin-bottom: 20px;
+        }
+
+        .header p {
+            font-style: italic;
+            color: #757575;
+            margin-top: 5px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            color: #007bff; /* Màu xanh nổi bật */
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 25px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        #btnYes {
+            background-color: #00bcd4; /* Xanh ngọc */
+            color: white;
+        }
+
+        #btnNo {
+            background-color: #ff9800; /* Cam */
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>Mày có bị Gay không?</h1>
+            <p>(Người hỏi: Ẩn Danh)</p>
+        </div>
+        
+        <p id="counter">Lần thử: 1/10</p>
+        <div class="buttons">
+            <button id="btnYes" onclick="handleYes()">Có</button>
+            <button id="btnNo" onclick="handleNo()">Không</button>
+        </div>
+    </div>
+
+    <script>
+        let attempts = 1; // Biến đếm số lần thử
+
+        function handleYes() {
+            // Khi chọn Có: Hiển thị thông báo và kết thúc
+            alert("Ồ, thật thú vị! Cảm ơn mày đã thẳng thắn! 👍");
+            document.getElementById('btnNo').style.display = 'none'; // Ẩn nút Không
+            document.getElementById('counter').textContent = "Kết thúc! Đã chọn Có.";
+        }
+
+        function handleNo() {
+            if (attempts < 10) {
+                // Nếu số lần thử chưa đạt 10
+                attempts++;
+                document.getElementById('counter').textContent = `Lần thử: ${attempts}/10`;
+                
+                // Hiển thị thông báo cho người dùng
+                alert("Mày chọn Không? Bị Gay không có gì sai cả, đừng phủ nhận! Chọn lại!");
+                
+            } else {
+                // Nếu đã thử 10 lần
+                alert("Đủ 10 lần rồi nhé! Dù mày có chọn Không, đáp án cuối cùng vẫn là CÓ! Không cần chối nữa! 😉");
+                handleYes(); // Tự động chọn Có và kết thúc
+            }
+        }
+    </script>
+
+</body>
+</html>
